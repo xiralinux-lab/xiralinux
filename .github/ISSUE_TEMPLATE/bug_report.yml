@@ -1,0 +1,41 @@
+name: Bug report
+description: Something doesn't work in xiralinux (live or installed)
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please check the pinned **Known issues** first; your problem may already have a fix.
+  - type: input
+    id: pc
+    attributes:
+      label: PC model
+      placeholder: e.g. Dell OptiPlex 3040, ThinkPad T420
+    validations:
+      required: true
+  - type: dropdown
+    id: boot
+    attributes:
+      label: Boot mode
+      options: [UEFI, BIOS (legacy), Not sure]
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      options: [Live session (USB stick), During install, Installed system]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead. Error messages or photos of the screen help.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: xiralinux version
+      value: V2
