@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=xiralinux
+Comment=xiralinux: Arc-Dark with the xiralinux green accent
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=xiralinux
+IconTheme=xiralinux
+CursorTheme=DMZ-White
+ButtonLayout=menu:minimize,maximize,close

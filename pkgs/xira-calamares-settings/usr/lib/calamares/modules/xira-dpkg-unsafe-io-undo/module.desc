@@ -1,0 +1,6 @@
+---
+type:      "job"
+name:      "xira-dpkg-unsafe-io-undo"
+interface: "process"
+command:   "/usr/sbin/xira-dpkg-unsafe-io -u"
+timeout:   600

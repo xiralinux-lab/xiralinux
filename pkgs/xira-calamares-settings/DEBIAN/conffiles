@@ -1,0 +1,16 @@
+/etc/calamares/settings.conf
+/etc/calamares/modules/partition.conf
+/etc/calamares/modules/machineid.conf
+/etc/calamares/modules/fstab.conf
+/etc/calamares/modules/users.conf
+/etc/calamares/modules/bootloader.conf
+/etc/calamares/modules/mount.conf
+/etc/calamares/modules/unpackfs.conf
+/etc/calamares/modules/finished.conf
+/etc/calamares/modules/displaymanager.conf
+/etc/calamares/modules/shellprocess_removelive.conf
+/etc/calamares/modules/luksopenswaphookcfg.conf
+/etc/calamares/modules/packages.conf
+/etc/calamares/modules/welcome.conf
+/etc/calamares/branding/xiralinux/branding.desc
+/etc/calamares/branding/xiralinux/show.qml

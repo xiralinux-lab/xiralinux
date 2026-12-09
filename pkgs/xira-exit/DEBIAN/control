@@ -1,0 +1,9 @@
+Package: xira-exit
+Version: 1.0
+Section: x11
+Priority: optional
+Architecture: all
+Depends: python3, python3-gi, gir1.2-gtk-3.0, openbox, systemd
+Maintainer: xiralinux <root@localhost>
+Description: xiralinux logout dialog
+ Small GTK dialog to log out of Openbox, suspend, reboot or shut down.

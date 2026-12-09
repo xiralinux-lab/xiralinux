@@ -1,0 +1,41 @@
+#!/bin/sh
+# xira-install-repair - finish an install the installer did not complete.
+# Runs at every boot of an installed system (never in the live session) and
+# only acts when something is wrong, so it costs nothing on a good install.
+#  1. no Debian repos in apt's sources  -> write the standard Debian 12 list
+#  2. installer's live-media apt source  -> remove
+#  3. dpkg "unsafe-io" left on           -> remove (it skips disk syncs)
+#  4. empty initramfs files              -> remove and rebuild the initramfs
+set -u
+log() { echo "xira-install-repair: $*"; }
+
+if ! grep -rqsE '^[[:space:]]*(deb|URIs:).*deb\.debian\.org' /etc/apt/sources.list /etc/apt/sources.list.d/; then
+	cat > /etc/apt/sources.list <<'LIST'
+# xiralinux = Debian 12 (bookworm). See https://wiki.debian.org/SourcesList
+deb http://deb.debian.org/debian bookworm main contrib non-free non-free-firmware
+deb http://deb.debian.org/debian bookworm-updates main contrib non-free non-free-firmware
+deb http://security.debian.org/debian-security bookworm-security main contrib non-free non-free-firmware
+LIST
+	rm -f /etc/apt/sources.list.xira-install
+	log "wrote the Debian 12 repos to /etc/apt/sources.list"
+fi
+
+if [ -e /etc/apt/sources.list.d/xiralinux-live-media.list ]; then
+	rm -f /etc/apt/sources.list.d/xiralinux-live-media.list
+	log "removed the installer's live-media apt source"
+fi
+
+if [ -e /etc/dpkg/dpkg.cfg.d/xira-calamares-unsafe-io ]; then
+	rm -f /etc/dpkg/dpkg.cfg.d/xira-calamares-unsafe-io
+	sync
+	log "turned dpkg unsafe-io off"
+fi
+
+empty=$(find /boot -maxdepth 1 -name 'initrd.img-*' -size 0 2>/dev/null)
+if [ -n "$empty" ]; then
+	# shellcheck disable=SC2086
+	rm -f $empty
+	log "removed empty initramfs files: $empty"
+	update-initramfs -u -k all && log "initramfs rebuilt"
+fi
+exit 0

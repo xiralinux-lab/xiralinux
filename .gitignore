@@ -1,0 +1,14 @@
+work/
+*.deb
+*.iso
+__pycache__/
+live/.build/
+live/chroot/
+live/binary/
+live/cache/
+live/*.log
+live/*.iso
+live/*.sha256
+live/*.contents
+live/*.files
+live/*.packages

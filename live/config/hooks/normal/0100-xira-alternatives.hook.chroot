@@ -1,0 +1,19 @@
+#!/bin/sh
+# Default programs, as on Ben's PC.
+set -e
+setalt() {
+	if update-alternatives --list "$1" 2>/dev/null | grep -qx "$2"; then
+		update-alternatives --set "$1" "$2"
+	else
+		echo "W: alternative $1 -> $2 not available" >&2
+	fi
+}
+setalt x-terminal-emulator /usr/bin/gnome-terminal.wrapper
+setalt x-session-manager   /usr/bin/openbox-session
+setalt x-window-manager    /usr/bin/openbox
+setalt x-www-browser       /usr/bin/chromium
+setalt gnome-www-browser   /usr/bin/chromium
+# Debian's geany doesn't register itself as an "editor" choice; do it (as on Ben's PC)
+update-alternatives --install /usr/bin/editor editor /usr/bin/geany 30
+setalt editor              /usr/bin/geany
+echo /usr/sbin/lightdm > /etc/X11/default-display-manager

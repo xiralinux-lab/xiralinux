@@ -1,0 +1,17 @@
+# Live session + installer (removed from the installed system by Calamares)
+live-boot
+live-config
+live-config-systemd
+calamares
+# GRUB binaries Calamares needs for both BIOS and UEFI installs
+grub-efi-amd64-bin
+grub-pc-bin
+grub-efi-amd64-signed
+shim-signed
+efibootmgr
+# xiralinux packages (built by pkgs/build.sh into config/packages.chroot)
+xira-branding
+xira-calamares-settings
+xira-exit
+xira-theme
+xira-tools

@@ -1,0 +1,5 @@
+#!/bin/sh
+# xira-conky-restart - restart conky after editing ~/.conkyrc
+pkill -x -u "$(id -u)" conky
+sleep 1
+exec conky -q

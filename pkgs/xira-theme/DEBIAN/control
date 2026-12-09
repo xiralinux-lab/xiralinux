@@ -1,0 +1,12 @@
+Package: xira-theme
+Version: 1.2
+Section: x11
+Priority: optional
+Architecture: all
+Depends: papirus-icon-theme, arc-theme
+Maintainer: xiralinux <root@localhost>
+Description: xiralinux look: GTK theme, Openbox theme and icon theme
+ Theme "xiralinux": GTK 2/3/4 theme made from Arc-Dark with the xiralinux
+ logo green (#64D4B8) as accent instead of Arc's blue (pkgs/make-gtk-theme.py),
+ plus the grey Openbox theme. Icon theme "xiralinux" (Papirus-Dark with grey
+ folders; only folder links, the icons themselves come from papirus-icon-theme).

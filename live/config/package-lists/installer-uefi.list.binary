@@ -1,0 +1,7 @@
+# ISO package pool, part 1 (UEFI + encryption). live-build downloads each
+# *.list.binary file with its own apt run, so this must not share a file with
+# grub-pc (the two conflict). Used offline by xira-bootloader-config.
+grub-efi-amd64
+grub2-common
+cryptsetup-initramfs
+keyutils

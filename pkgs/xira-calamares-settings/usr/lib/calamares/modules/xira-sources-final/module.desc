@@ -1,0 +1,6 @@
+---
+type:      "job"
+name:      "xira-sources-final"
+interface: "process"
+command:   "/usr/sbin/xira-sources-final"
+timeout:   600

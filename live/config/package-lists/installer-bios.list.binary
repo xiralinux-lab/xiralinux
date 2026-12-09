@@ -1,0 +1,2 @@
+# ISO package pool, part 2 (BIOS). Separate file: conflicts with grub-efi-amd64.
+grub-pc

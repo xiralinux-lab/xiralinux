@@ -1,0 +1,3 @@
+/etc/default/grub.d/xiralinux.cfg
+/etc/lightdm/lightdm.conf.d/50-xiralinux.conf
+/etc/lightdm/lightdm-gtk-greeter.conf.d/50-xiralinux.conf

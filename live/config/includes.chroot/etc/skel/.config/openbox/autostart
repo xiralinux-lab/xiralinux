@@ -1,0 +1,43 @@
+## Openbox autostart (xiralinux)
+## Runs when you log in. nm-applet and blueman start from /etc/xdg/autostart.
+
+## One-time setup for a new user (folders, file-manager bookmarks)
+xira-firstlogin &
+
+## Polkit agent (password prompts for admin tasks)
+lxpolkit &
+
+## Background colour, wallpaper, panel
+hsetroot -solid "#2E3436" &
+nitrogen --restore &
+tint2 &
+
+## Volume icon and power management (battery warnings)
+mate-volume-control-status-icon &
+mate-power-manager &
+
+## Thunar daemon (faster start, automount)
+thunar --daemon &
+
+## Keyboard: 250 ms delay, 25 characters per second; no system beep
+xset r rate 250 25 &
+xset b off &
+
+## Conky
+conky -q &
+
+## Notifications
+/usr/lib/x86_64-linux-gnu/xfce4/notifyd/xfce4-notifyd &
+
+sleep 2
+## Never blank the screen
+xset -dpms
+xset s off
+xset s noblank
+
+## Volume to 75% at login
+pactl set-sink-volume @DEFAULT_SINK@ 75%
+
+## Hotkeys daemon and compositor
+xbindkeys &
+picom --vsync &

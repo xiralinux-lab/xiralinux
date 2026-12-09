@@ -1,0 +1,6 @@
+#!/bin/sh
+# live-build hard-codes "Live system" in the GRUB (UEFI) menu: say xiralinux.
+set -e
+if [ -f boot/grub/grub.cfg ]; then
+	sed -i 's/Live system (amd64)/xiralinux live/g; s/Live system/xiralinux live/g' boot/grub/grub.cfg
+fi

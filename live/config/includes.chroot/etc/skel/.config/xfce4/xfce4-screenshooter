@@ -1,0 +1,13 @@
+app=/usr/bin/display-im6.q16
+custom_action_command=none
+last_user=
+last_extension=png
+screenshot_dir=
+enable_imgur_upload=false
+show_in_folder=true
+action=1
+delay=0
+region=1
+show_mouse=1
+show_border=1
+

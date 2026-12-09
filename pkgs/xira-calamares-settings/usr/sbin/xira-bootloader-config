@@ -1,0 +1,26 @@
+#!/bin/sh
+# Installs the right GRUB package into the new system from the ISO's small
+# package pool: grub-efi-amd64 on UEFI machines, grub-pc on BIOS machines.
+# Also adds the encryption tools when the root filesystem is encrypted.
+set -e
+T=$(xira-calamares-target)
+[ -n "$T" ] || { echo "no install target found" >&2; exit 1; }
+
+if mount | grep -q "^/dev/mapper/luks.* on $T "; then
+	echo "UMASK=0077" > "$T/etc/initramfs-tools/conf.d/initramfs-permissions"
+	DEBIAN_FRONTEND=noninteractive chroot "$T" apt-get -y install cryptsetup-initramfs cryptsetup keyutils
+fi
+
+if [ -d /sys/firmware/efi/efivars ]; then
+	echo "UEFI: installing grub-efi-amd64"
+	DEBIAN_FRONTEND=noninteractive chroot "$T" apt-get -y install grub-efi-amd64
+else
+	echo "BIOS: installing grub-pc"
+	DEBIAN_FRONTEND=noninteractive chroot "$T" apt-get -y install grub-pc
+fi
+
+# Let GRUB list other operating systems (Debian disables this by default)
+if ! grep -q '^GRUB_DISABLE_OS_PROBER=false' "$T/etc/default/grub"; then
+	echo 'GRUB_DISABLE_OS_PROBER=false' >> "$T/etc/default/grub"
+fi
+chroot "$T" /usr/sbin/update-grub

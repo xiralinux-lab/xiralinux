@@ -1,0 +1,12 @@
+Package: xira-calamares-settings
+Version: 1.1
+Section: admin
+Priority: optional
+Architecture: all
+Depends: calamares, cryptsetup, keyutils, pkexec, x11-xserver-utils, sudo, qml-module-qtquick-window2, qml-module-qtquick2, dconf-gsettings-backend | gsettings-backend
+Conflicts: calamares-settings-debian
+Maintainer: xiralinux <root@localhost>
+Description: xiralinux installer settings for Calamares
+ Installs xiralinux from the live ISO: copies the live system, sets up
+ GRUB (UEFI or BIOS) from the ISO's package pool, removes the live and
+ installer packages and leaves plain Debian 12 sources.

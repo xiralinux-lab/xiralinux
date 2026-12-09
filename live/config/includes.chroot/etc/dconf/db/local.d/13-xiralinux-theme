@@ -1,0 +1,4 @@
+[org/gnome/desktop/interface]
+gtk-theme='xiralinux'
+icon-theme='xiralinux'
+cursor-theme='DMZ-White'

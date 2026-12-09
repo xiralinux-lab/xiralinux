@@ -1,0 +1,19 @@
+#!/bin/sh
+# -u : undo.  Otherwise: make the ISO's package pool an apt source in the target.
+set -e
+T=$(xira-calamares-target)
+M=/run/live/medium
+LIST=$T/etc/apt/sources.list.d/xiralinux-live-media.list
+if [ "${1:-}" = "-u" ]; then
+	umount "$T$M" || true
+	rm -f "$LIST"
+	rmdir "$T$M" "$T/run/live" 2>/dev/null || true
+	exit 0
+fi
+rm -f "$T/etc/apt/sources.list.d/base.list"
+mkdir -p "$T$M"
+mount --bind "$M" "$T$M"
+echo "deb [trusted=yes] file:$M bookworm main" > "$LIST"
+# Only the pool for now: the installer must work without internet.
+mv "$T/etc/apt/sources.list" "$T/etc/apt/sources.list.xira-install" 2>/dev/null || true
+chroot "$T" apt-get update

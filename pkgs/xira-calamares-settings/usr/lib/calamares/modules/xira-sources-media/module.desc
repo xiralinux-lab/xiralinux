@@ -1,0 +1,6 @@
+---
+type:      "job"
+name:      "xira-sources-media"
+interface: "process"
+command:   "/usr/sbin/xira-sources-media"
+timeout:   600

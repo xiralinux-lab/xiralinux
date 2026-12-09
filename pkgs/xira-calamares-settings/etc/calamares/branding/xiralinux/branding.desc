@@ -1,0 +1,29 @@
+---
+componentName:  xiralinux
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 800px,520px
+windowPlacement: center
+strings:
+    productName:         xiralinux
+    shortProductName:    xiralinux
+    version:             12 (bookworm)
+    shortVersion:        12
+    versionedName:       xiralinux (Debian 12)
+    shortVersionedName:  xiralinux 12
+    bootloaderEntryName: xiralinux
+    productUrl:          https://www.debian.org
+    supportUrl:          https://www.debian.org/support
+    knownIssuesUrl:      https://bugs.debian.org
+    releaseNotesUrl:     https://www.debian.org/releases/bookworm/releasenotes
+images:
+    productLogo:    "logo.png"
+    productIcon:    "logo.png"
+    productWelcome: "welcome.png"
+slideshow:    "show.qml"
+slideshowAPI: 2
+style:
+   sidebarBackground: "#0D0D0A"
+   sidebarText:       "#D3DAE3"
+   sidebarTextSelect: "#64D4B8"

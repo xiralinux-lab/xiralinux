@@ -1,0 +1,10 @@
+Package: xira-branding
+Version: 1.2
+Section: misc
+Priority: optional
+Architecture: all
+Depends: base-files, lightdm, lightdm-gtk-greeter, arc-theme, papirus-icon-theme, dmz-cursor-theme, fonts-liberation
+Maintainer: xiralinux <root@localhost>
+Description: xiralinux name and artwork
+ Sets the system name shown by os-release (PRETTY_NAME only; ID stays
+ "debian"), /etc/issue, GRUB, the LightDM login screen and the wallpaper.

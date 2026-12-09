@@ -1,0 +1,6 @@
+#!/bin/sh
+# Speeds up package steps during install (-u removes it again at the end).
+T=$(xira-calamares-target)
+F=$T/etc/dpkg/dpkg.cfg.d/xira-calamares-unsafe-io
+if [ "${1:-}" = "-u" ]; then rm -f "$F"; sync; exit 0; fi
+echo force-unsafe-io > "$F"

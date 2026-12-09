@@ -1,0 +1,5 @@
+#!/bin/sh
+# xira-gksudo - run a graphical program as root (asks for your password).
+# Usage: xira-gksudo PROGRAM [ARGS...]
+[ $# -gt 0 ] || { echo "usage: xira-gksudo PROGRAM [ARGS...]" >&2; exit 1; }
+exec pkexec env DISPLAY="$DISPLAY" XAUTHORITY="${XAUTHORITY:-$HOME/.Xauthority}" "$@"

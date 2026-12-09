@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""xira-exit - log out / suspend / reboot / shut down dialog for xiralinux (Openbox)."""
+import getpass
+import subprocess
+
+import gi
+
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gdk, Gtk  # noqa: E402
+
+ACTIONS = [
+    ("_Cancel", None),
+    ("_Log out", ["openbox", "--exit"]),
+    ("_Suspend", ["systemctl", "suspend"]),
+    ("_Reboot", ["systemctl", "reboot"]),
+    ("Shut _down", ["systemctl", "poweroff"]),
+]
+
+
+class ExitDialog(Gtk.Window):
+    def __init__(self):
+        super().__init__(title="Log out " + getpass.getuser())
+        self.set_border_width(10)
+        self.set_resizable(False)
+        self.set_keep_above(True)
+        self.set_position(Gtk.WindowPosition.CENTER)
+        self.set_icon_name("system-shutdown")
+        self.connect("key-press-event", self.on_key)
+        self.connect("destroy", Gtk.main_quit)
+
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        box.pack_start(Gtk.Label(label="What do you want to do?"), False, False, 0)
+        row = Gtk.Box(spacing=6)
+        for label, cmd in ACTIONS:
+            btn = Gtk.Button.new_with_mnemonic(label)
+            btn.connect("clicked", self.on_click, cmd)
+            row.pack_start(btn, True, True, 0)
+        box.pack_start(row, False, False, 0)
+        self.add(box)
+
+    def on_key(self, _widget, event):
+        if event.keyval == Gdk.KEY_Escape:
+            self.destroy()
+
+    def on_click(self, _button, cmd):
+        self.hide()
+        if cmd:
+            subprocess.Popen(cmd)
+        self.destroy()
+
+
+if __name__ == "__main__":
+    win = ExitDialog()
+    win.show_all()
+    Gtk.main()

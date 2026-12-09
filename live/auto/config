@@ -1,0 +1,47 @@
+#!/bin/sh
+# xiralinux live-build configuration (Debian 12 bookworm, amd64).
+# Rebuild: cd <recipe>/live && sudo lb clean && lb config && sudo lb build
+# Mirrors: set XIRA_CACHE=1 to fetch through apt-cacher-ng on localhost:3142
+# (much faster repeat builds). The installed system always gets the real mirrors.
+set -e
+
+if [ "${XIRA_CACHE:-0}" = 1 ]; then
+	M=http://localhost:3142/deb.debian.org/debian/
+	MS=http://localhost:3142/security.debian.org/debian-security/
+else
+	M=http://deb.debian.org/debian/
+	MS=http://security.debian.org/debian-security/
+fi
+
+lb config noauto \
+	--mode debian \
+	--distribution bookworm \
+	--architectures amd64 \
+	--archive-areas "main contrib non-free non-free-firmware" \
+	--parent-archive-areas "main contrib non-free non-free-firmware" \
+	--mirror-bootstrap "$M" \
+	--mirror-chroot "$M" \
+	--mirror-chroot-security "$MS" \
+	--mirror-binary http://deb.debian.org/debian/ \
+	--mirror-binary-security http://security.debian.org/debian-security/ \
+	--security true \
+	--updates true \
+	--backports false \
+	--apt-recommends true \
+	--linux-flavours amd64 \
+	--firmware-chroot true \
+	--firmware-binary false \
+	--debian-installer none \
+	--bootloaders "grub-efi,syslinux" \
+	--uefi-secure-boot enable \
+	--binary-images iso-hybrid \
+	--iso-volume XIRALINUX \
+	--iso-application xiralinux \
+	--iso-publisher xiralinux \
+	--image-name xiralinux \
+	--memtest none \
+	--checksums sha256 \
+	--zsync false \
+	--cache-packages true \
+	--bootappend-live "boot=live components quiet splash hostname=xiralinux username=xira user-fullname=xira locales=en_US.UTF-8 keyboard-layouts=us timezone=US/Eastern" \
+	"${@}"

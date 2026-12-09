@@ -1,0 +1,14 @@
+#!/bin/sh
+# Remove anything named after the distro xiralinux was modelled on (Rule #1),
+# then fail the build if its name remains in /etc or the xiralinux files.
+# The [p]/[b] brackets keep the name itself out of this file.
+set -e
+find / -xdev \( -path /proc -o -path /sys -o -path /dev -o -path /run \) -prune -o \
+	\( -iname '*cb[p]p*' -o -iname '*crunch[b]ang*' \) -print 2>/dev/null | while read -r f; do
+	echo "removing $f"
+	rm -rf "$f"
+done
+if grep -rIilE 'cb[p]p|crunch[b]ang' /etc /usr/share/xiralinux /usr/share/themes/xiralinux /usr/share/icons/xiralinux 2>/dev/null; then
+	echo "E: forbidden name found (files listed above)" >&2
+	exit 1
+fi

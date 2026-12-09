@@ -1,0 +1,8 @@
+#!/bin/sh
+# Settings databases and caches.
+set -e
+dconf update
+fc-cache -f
+update-desktop-database -q /usr/share/applications || true
+update-mime-database /usr/share/mime || true
+# GRUB background etc. are picked up by update-grub on the installed system

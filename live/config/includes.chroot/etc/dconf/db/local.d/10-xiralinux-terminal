@@ -1,0 +1,12 @@
+[org/gnome/terminal/legacy/profiles:]
+default='b1dcc9dd-5262-4d8d-a863-c897e6d979b9'
+list=['b1dcc9dd-5262-4d8d-a863-c897e6d979b9']
+
+[org/gnome/terminal/legacy/profiles:/:b1dcc9dd-5262-4d8d-a863-c897e6d979b9]
+background-color='rgb(0,0,0)'
+default-size-columns=100
+default-size-rows=18
+font='Monospace 16'
+foreground-color='rgb(255,255,255)'
+use-system-font=false
+use-theme-colors=false
