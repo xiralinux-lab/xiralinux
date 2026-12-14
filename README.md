@@ -4,7 +4,7 @@
 It is built for speed and tested on real, older machines: give an old PC a fast, clean desktop and keep it out of the landfill.
 
 - Website: https://xiralinux.pages.dev
-- Download V2 ISO (2.85 GB): [SourceForge](https://sourceforge.net/projects/xiralinux/files/latest/download) · [Internet Archive mirror](https://archive.org/details/xiralinux-v2) · see [Releases](../../releases) for the checksum
+- Download V2 ISO (2.85 GB): [SourceForge](https://sourceforge.net/projects/xiralinux/files/latest/download) · see [Releases](../../releases) for the checksum
 
 ![xiralinux desktop](screenshots/desktop.png)
 
