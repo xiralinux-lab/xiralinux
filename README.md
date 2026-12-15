@@ -9,6 +9,7 @@ It is built for speed and tested on real, older machines: give an old PC a fast,
 ![xiralinux desktop](screenshots/desktop.png)
 
 Debian 12 (bookworm), Openbox, a custom green theme, the Calamares graphical installer, one hybrid ISO for UEFI and BIOS.
+Built on Debian 12, which is supported until 2028. A Debian 13 edition is planned.
 Tested on a Dell OptiPlex 3040, HP 17m, Sony Vaio PCG-3131 and Toshiba L305.
 Live login: `xira` / `live`.
 
