@@ -2,6 +2,8 @@
 
 Build recipe for xiralinux V3: the V2 Openbox + tint2 desktop on Debian 13 "trixie". The current release is V2; its recipe is the main folder of this repository.
 
+**Contact:** questions, problems, or anything about xiralinux: email [tekk73@proton.me](mailto:tekk73@proton.me)
+
 ## Folders
 
 | Path | What |
