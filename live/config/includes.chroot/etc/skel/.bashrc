@@ -89,6 +89,8 @@ if ! shopt -oq posix; then
   fi
 fi
 
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/bin:$PATH"
 
 # Terminal History
 shopt -s histappend
@@ -98,15 +100,7 @@ HISTFILESIZE=20000
 HISTCONTROL=ignoreboth
 
 
-# ---- PATH: set HERE (terminals and the Openbox desktop never read ~/.profile).
-# Each folder is added once, even if this file is read again.
-_addpath() { case ":$PATH:" in *":$1:"*) ;; *) PATH="$2" ;; esac; }
-_addpath "$HOME/.local/bin" "$HOME/.local/bin:$PATH"
-_addpath "$HOME/bin"        "$HOME/bin:$PATH"
-_addpath /usr/sbin          "$PATH:/usr/sbin"
-_addpath /sbin              "$PATH:/sbin"
-unset -f _addpath
-export PATH
+export PATH=$PATH:/usr/sbin:/sbin
 
 
 

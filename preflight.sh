@@ -1,7 +1,7 @@
 #!/bin/bash
 # preflight.sh - check the xiralinux build tree BEFORE the 45-minute build.
 # Takes a few minutes, needs no root. Run from anywhere:
-#   ~/xiralinux-v3-recipe/preflight.sh   (works from wherever the recipe folder is)
+#   ./preflight.sh   (works from wherever the recipe folder is)
 # Exit code 0 = all checks passed.
 set -u
 R=$(cd "$(dirname "$0")" && pwd)
@@ -13,7 +13,7 @@ FAILS=0
 pass() { echo "  PASS  $*"; }
 fail() { echo "  FAIL  $*"; FAILS=$((FAILS + 1)); }
 
-echo "xiralinux v3 preflight  $(date '+%F %T')"
+echo "xiralinux preflight  $(date '+%F %T')"
 { [ -f "$R/work/apt/apt.conf" ] && [ -d "$R/work/contents" ]; } || "$R/tools/setup-work.sh" || { echo "tools/setup-work.sh failed"; exit 1; }
 
 echo; echo "== 0. Rebuild generated files (xira debs, art)"
@@ -26,11 +26,11 @@ fi
 # use the build's APT pins (config/archives/*.pref.chroot) in the private index too
 rm -f "$R"/work/apt/etc/preferences.d/*
 for f in "$CFG"/archives/*.pref.chroot; do [ -f "$f" ] && cp "$f" "$R/work/apt/etc/preferences.d/$(basename "$f" .chroot)"; done
-echo; echo "== Refresh the private Debian 13 package index"
+echo; echo "== Refresh the private Debian 12 package index"
 if apt-get update -qq 2>&1 | grep -v makemkv | grep -E '^(E|W):'; then
 	fail "apt index update had errors"
 else
-	pass "trixie index up to date (work/apt)"
+	pass "bookworm index up to date (work/apt)"
 fi
 
 # 1-4 + Calamares: python
@@ -38,10 +38,10 @@ python3 -I "$R/tools/preflight_checks.py"
 FAILS=$((FAILS + $?))
 
 echo; echo "== 5. No personal paths in config/ and pkgs/"
-if grep -rIlF "$HOME/" "$CFG/includes.chroot" "$R/pkgs" >/dev/null; then
-	fail "home folder path found in the build tree"
+if grep -rIl "$HOME" "$CFG/includes.chroot" "$R/pkgs" >/dev/null; then
+	fail "a path into your home folder was found in the build tree"
 else
-	pass "no home folder paths"
+	pass "no home-folder paths"
 fi
 
 echo; echo "== 6. XML, shell scripts, desktop files, dconf"

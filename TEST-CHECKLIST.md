@@ -44,6 +44,6 @@ Live user: `xira`, password `live`.
 | C5 | Same desktop as live: wallpaper, panel, menu, keybinds, terminal colours | |
 | C6 | No "Install xiralinux" in the menu; no user `xira` (`id xira` → no such user) | |
 | C7 | `cat /etc/os-release` → PRETTY_NAME xiralinux, ID=debian | |
-| C8 | `sudo apt update` works (Debian 13 sources only) | |
+| C8 | `sudo apt update` works (Debian 12 sources only) | |
 | C9 | `dpkg -l | grep -E 'calamares|live-boot|live-config'` shows nothing installed (`ii`) | |
 | C10 | `sudo apt upgrade` (incl. any kernel update) finishes without errors | |

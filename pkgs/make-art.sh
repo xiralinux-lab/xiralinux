@@ -1,7 +1,7 @@
 #!/bin/sh
 # make-art.sh - generate every xiralinux image (wallpaper, GRUB, ISO boot menu,
-# Calamares) in one style (V3): background #161616, light grey #dbdbdb text,
-# DejaVu Sans Mono Bold, the word "xiralinux" with a short grey (#848484) bar under it.
+# Calamares) in one style: background #0D0D0A, mint #64D4B8,
+# DejaVu Sans Mono Bold, the word "xiralinux" with a short mint bar under it.
 #
 # To use your own art instead: replace the PNGs this script writes (same names
 # and sizes) and run ./build.sh. To change colours/text: edit the variables.
@@ -12,7 +12,6 @@ set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 BG='#0D0D0A'
 MINT='#64D4B8'
-BAR='#64D4B8'
 NAME='xiralinux'
 FONT=/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf
 
@@ -30,7 +29,7 @@ logo() {
 	convert -size "${w}x${h}" "xc:$bg" \
 		-font "$FONT" -pointsize "$pt" -fill "$MINT" -gravity center \
 		-annotate "+0-$((pt / 3))" "$NAME" \
-		-fill "$BAR" -draw "rectangle $x0,$y0 $((x0 + barw)),$((y0 + barh))" \
+		-fill "$MINT" -draw "rectangle $x0,$y0 $((x0 + barw)),$((y0 + barh))" \
 		"$out"
 }
 
@@ -49,13 +48,13 @@ logo 1920 1080 "$B/usr/share/xiralinux/grub.png"
 mkdir -p "$BOOT"
 convert -size 640x480 "xc:$BG" -font "$FONT" -pointsize 44 -fill "$MINT" \
 	-gravity north -annotate +0+70 "$NAME" \
-	-fill "$BAR" -draw "rectangle 272,135 368,141" "$BOOT/splash.png"
+	-fill "$MINT" -draw "rectangle 272,135 368,141" "$BOOT/splash.png"
 
 # Installer: logo (square), welcome picture, one slide, menu/launcher icon
 mkdir -p "$C/etc/calamares/branding/xiralinux" "$C/usr/share/pixmaps"
 convert -size 256x256 "xc:$BG" -font "$FONT" -pointsize 120 -fill "$MINT" \
 	-gravity center -annotate +0-14 "x" \
-	-fill "$BAR" -draw "rectangle 98,190 158,200" \
+	-fill "$MINT" -draw "rectangle 98,190 158,200" \
 	"$C/etc/calamares/branding/xiralinux/logo.png"
 logo 800 300 "$C/etc/calamares/branding/xiralinux/welcome.png"
 logo 800 440 "$C/etc/calamares/branding/xiralinux/slide1.png"

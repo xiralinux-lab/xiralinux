@@ -1,8 +1,8 @@
-PRETTY_NAME="xiralinux v3 (Debian 13 trixie)"
+PRETTY_NAME="xiralinux (Debian 12 bookworm)"
 NAME="Debian GNU/Linux"
-VERSION_ID="13"
-VERSION="13 (trixie)"
-VERSION_CODENAME=trixie
+VERSION_ID="12"
+VERSION="12 (bookworm)"
+VERSION_CODENAME=bookworm
 ID=debian
 HOME_URL="https://www.debian.org/"
 SUPPORT_URL="https://www.debian.org/support"

@@ -163,7 +163,7 @@ mouse_scroll_down = iconify
 # Battery
 battery = 1
 battery_low_status = 20
-battery_low_cmd = notify-send "battery low"
+battery_low_cmd =
 battery_hide = 101
 bat1_font = Liberation Mono 10
 bat2_font = Liberation Mono 1
