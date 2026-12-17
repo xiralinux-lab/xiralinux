@@ -15,6 +15,8 @@ Live login: `xira` / `live`.
 
 This repository is the full build recipe: anyone can rebuild the ISO from it.
 
+> **Want Debian 13?** xiralinux V3 is the same Openbox + tint2 desktop on Debian 13 "trixie". Build recipe: [`v3/`](v3/). ISO coming soon on SourceForge.
+
 ## Folders
 
 | Path | What |
