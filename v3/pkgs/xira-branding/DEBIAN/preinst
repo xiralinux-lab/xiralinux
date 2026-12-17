@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+# Keep Debian's os-release aside and use xiralinux's (undone on removal).
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+	dpkg-divert --package xira-branding --add --rename --divert /usr/lib/os-release.debian /usr/lib/os-release
+fi

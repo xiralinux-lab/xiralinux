@@ -1,0 +1,6 @@
+---
+type:      "job"
+name:      "xira-bootloader-config"
+interface: "process"
+command:   "/usr/sbin/xira-bootloader-config"
+timeout:   600

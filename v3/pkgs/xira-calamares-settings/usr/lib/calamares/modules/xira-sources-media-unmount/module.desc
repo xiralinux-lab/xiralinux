@@ -1,0 +1,6 @@
+---
+type:      "job"
+name:      "xira-sources-media-unmount"
+interface: "process"
+command:   "/usr/sbin/xira-sources-media -u"
+timeout:   600

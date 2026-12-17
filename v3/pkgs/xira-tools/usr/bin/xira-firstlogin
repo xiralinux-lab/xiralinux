@@ -1,0 +1,25 @@
+#!/bin/sh
+# xira-firstlogin - one-time setup for a new user's desktop.
+# Creates the usual folders and writes file-manager bookmarks with this
+# user's real home path. Runs from the Openbox autostart; does nothing after
+# the first time (delete ~/.config/xiralinux/firstlogin-done to run it again).
+set -u
+STAMP="$HOME/.config/xiralinux/firstlogin-done"
+[ -e "$STAMP" ] && exit 0
+
+xdg-user-dirs-update 2>/dev/null || true
+for d in bin documents downloads images music videos tmp; do
+	mkdir -p "$HOME/$d"
+done
+
+BOOKMARKS=""
+for d in bin documents downloads images music videos tmp; do
+	BOOKMARKS="${BOOKMARKS}file://$HOME/$d
+"
+done
+mkdir -p "$HOME/.config/gtk-3.0"
+[ -s "$HOME/.config/gtk-3.0/bookmarks" ] || printf '%s' "$BOOKMARKS" > "$HOME/.config/gtk-3.0/bookmarks"
+[ -s "$HOME/.gtk-bookmarks" ] || printf '%s' "$BOOKMARKS" > "$HOME/.gtk-bookmarks"
+
+mkdir -p "$(dirname "$STAMP")"
+touch "$STAMP"

@@ -1,0 +1,95 @@
+# xiralinux Openbox theme - plain grey, made to sit next to the GTK Arc-Dark theme.
+# Colours: title/active #2F343F, inactive #383C4A, text #D3DAE3, highlight grey #5C616C.
+
+border.width: 1
+padding.width: 6
+padding.height: 4
+window.handle.width: 0
+window.client.padding.width: 0
+window.client.padding.height: 0
+menu.overlap.x: 0
+menu.overlap.y: 0
+menu.separator.width: 1
+menu.separator.padding.width: 6
+menu.separator.padding.height: 3
+
+# --- windows
+window.active.border.color: #2B2E39
+window.inactive.border.color: #2B2E39
+window.active.title.separator.color: #2F343F
+window.inactive.title.separator.color: #383C4A
+window.active.title.bg: flat solid
+window.active.title.bg.color: #2F343F
+window.inactive.title.bg: flat solid
+window.inactive.title.bg.color: #383C4A
+window.active.label.bg: parentrelative
+window.inactive.label.bg: parentrelative
+window.active.label.text.color: #D3DAE3
+window.inactive.label.text.color: #8B919C
+window.label.text.justify: center
+window.active.handle.bg: flat solid
+window.active.handle.bg.color: #2F343F
+window.inactive.handle.bg: flat solid
+window.inactive.handle.bg.color: #383C4A
+window.active.grip.bg: flat solid
+window.active.grip.bg.color: #2F343F
+window.inactive.grip.bg: flat solid
+window.inactive.grip.bg.color: #383C4A
+window.active.client.color: #2F343F
+window.inactive.client.color: #383C4A
+
+# --- title bar buttons
+window.active.button.unpressed.bg: parentrelative
+window.active.button.unpressed.image.color: #D3DAE3
+window.active.button.hover.bg: flat solid
+window.active.button.hover.bg.color: #5C616C
+window.active.button.hover.image.color: #FFFFFF
+window.active.button.pressed.bg: flat solid
+window.active.button.pressed.bg.color: #4B5162
+window.active.button.pressed.image.color: #FFFFFF
+window.active.button.toggled.bg: parentrelative
+window.active.button.toggled.image.color: #FFFFFF
+window.active.button.disabled.bg: parentrelative
+window.active.button.disabled.image.color: #5C616C
+window.inactive.button.unpressed.bg: parentrelative
+window.inactive.button.unpressed.image.color: #8B919C
+window.inactive.button.hover.bg: flat solid
+window.inactive.button.hover.bg.color: #5C616C
+window.inactive.button.hover.image.color: #D3DAE3
+window.inactive.button.pressed.bg: flat solid
+window.inactive.button.pressed.bg.color: #4B5162
+window.inactive.button.pressed.image.color: #D3DAE3
+window.inactive.button.toggled.bg: parentrelative
+window.inactive.button.toggled.image.color: #D3DAE3
+window.inactive.button.disabled.bg: parentrelative
+window.inactive.button.disabled.image.color: #4B5162
+
+# --- menus
+menu.border.width: 1
+menu.border.color: #2B2E39
+menu.title.bg: flat solid
+menu.title.bg.color: #2F343F
+menu.title.text.color: #D3DAE3
+menu.title.text.justify: center
+menu.items.bg: flat solid
+menu.items.bg.color: #383C4A
+menu.items.text.color: #D3DAE3
+menu.items.disabled.text.color: #5C616C
+menu.items.active.bg: flat solid
+menu.items.active.bg.color: #5C616C
+menu.items.active.text.color: #FFFFFF
+menu.items.active.disabled.text.color: #8B919C
+menu.separator.color: #4B5162
+
+# --- on-screen display (alt-tab, desktop switch)
+osd.border.width: 1
+osd.border.color: #2B2E39
+osd.bg: flat solid
+osd.bg.color: #383C4A
+osd.label.bg: flat solid
+osd.label.bg.color: #383C4A
+osd.label.text.color: #D3DAE3
+osd.hilight.bg: flat solid
+osd.hilight.bg.color: #5C616C
+osd.unhilight.bg: flat solid
+osd.unhilight.bg.color: #2F343F

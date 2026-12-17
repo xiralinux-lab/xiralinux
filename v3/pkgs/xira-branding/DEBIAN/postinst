@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+	# /etc/issue and /etc/issue.net: move Debian's aside, put xiralinux's in place.
+	# Not shipped as package config files, so dpkg never stops to ask about them.
+	for f in issue issue.net; do
+		dpkg-divert --package xira-branding --add --rename --divert "/etc/$f.debian" "/etc/$f"
+		cp "/usr/share/xiralinux/$f" "/etc/$f"
+	done
+	if [ -x /usr/sbin/update-grub ] && [ -e /boot/grub/grub.cfg ]; then
+		update-grub || true
+	fi
+fi

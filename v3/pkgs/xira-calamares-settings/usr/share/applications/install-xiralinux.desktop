@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install xiralinux
+GenericName=Installer
+Comment=Install xiralinux to this computer
+Exec=install-xiralinux
+Icon=install-xiralinux
+Terminal=false
+Categories=System;
+StartupNotify=true

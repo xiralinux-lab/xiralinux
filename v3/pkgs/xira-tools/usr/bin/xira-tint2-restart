@@ -1,0 +1,5 @@
+#!/bin/sh
+# xira-tint2-restart - restart the tint2 panel after editing its config
+pkill -x -u "$(id -u)" tint2
+sleep 1
+exec tint2

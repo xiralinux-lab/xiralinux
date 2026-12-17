@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+if [ "$1" = remove ] || [ "$1" = abort-install ] || [ "$1" = disappear ]; then
+	for f in issue issue.net; do
+		rm -f "/etc/$f"
+		dpkg-divert --package xira-branding --remove --rename --divert "/etc/$f.debian" "/etc/$f"
+	done
+	dpkg-divert --package xira-branding --remove --rename --divert /usr/lib/os-release.debian /usr/lib/os-release
+fi

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Prints the install target root Calamares is using (where it mounted /proc).
+mount | grep proc | grep calamares | awk '{print $3}' | sed -e 's#/proc##g' | head -n1

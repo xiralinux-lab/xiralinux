@@ -1,0 +1,56 @@
+# Host packages with programs that are deliberately NOT in the ISO (preflight check).
+# One package name per line; '#' comments. Add a line here only for a decided drop.
+# replaced by xira packages
+obmenu
+inxi
+pandoc
+compton
+lxdm
+# Third-party / not in Debian 12 / left out by Ben
+discord
+glow
+google-chrome-stable
+veracrypt
+upx-ucl
+# PulseAudio chosen instead of PipeWire
+pipewire-bin
+pipewire-pulse
+wireplumber
+# Notification daemon: xfce4-notifyd is used
+mate-notification-daemon
+# Build tools that only came in to compile libdvdcss (libdvd-pkg, dropped)
+autoconf
+automake
+autopoint
+autotools-dev
+debhelper
+dh-autoreconf
+dh-strip-nondeterminism
+dwz
+libtool
+m4
+po-debconf
+comerr-dev
+krb5-multidev
+libkrb5-dev
+libxml2-dev
+icu-devtools
+libarchive-cpio-perl
+# Converters pulled in by other dropped packages on the host
+fig2dev
+libwmf-bin
+gnutls-bin
+busybox-static
+distro-info
+mesa-utils-bin
+# NVIDIA leftovers (no NVIDIA GPU)
+nvidia-modprobe
+update-glx
+# netcat: netcat-openbsd is included instead
+netcat-traditional
+# OptiPlex (build PC) only: grub-pc comes from the ISO pool at install (BIOS);
+# dkms came with the BrosTrend Wi-Fi driver bundle; vim-tiny/vim-common installed by hand
+grub-pc
+dkms
+vim-tiny
+vim-common

@@ -1,0 +1,5 @@
+# Ben's decision (Rule #1): inxi's distro-detection comments name another distro.
+# It is only "recommended" (by xapps-common), so blocking it breaks nothing.
+Package: inxi
+Pin: release *
+Pin-Priority: -1

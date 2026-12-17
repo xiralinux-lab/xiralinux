@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+# Hide Calamares' own generic menu entry; "Install xiralinux" replaces it.
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+	dpkg-divert --package xira-calamares-settings --add --rename \
+		--divert /usr/share/applications/calamares.desktop.xira /usr/share/applications/calamares.desktop
+fi

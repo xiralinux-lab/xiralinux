@@ -1,0 +1,32 @@
+---
+componentName:  xiralinux
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 800px,580px
+windowPlacement: center
+strings:
+    productName:         xiralinux
+    shortProductName:    xiralinux
+    version:             13 (trixie)
+    shortVersion:        13
+    versionedName:       xiralinux v3 (Debian 13)
+    shortVersionedName:  xiralinux v3
+    bootloaderEntryName: xiralinux
+    productUrl:          https://www.debian.org
+    supportUrl:          https://www.debian.org/support
+    knownIssuesUrl:      https://bugs.debian.org
+    releaseNotesUrl:     https://www.debian.org/releases/trixie/releasenotes
+images:
+    productLogo:    "logo.png"
+    productIcon:    "logo.png"
+    productWelcome: "welcome.png"
+slideshow:    "show.qml"
+slideshowAPI: 2
+sidebar: widget
+navigation: widget
+style:
+   SidebarBackground:        "#1d1d1d"
+   SidebarText:              "#c4c4c4"
+   SidebarTextCurrent:       "#ffffff"
+   SidebarBackgroundCurrent: "#848484"

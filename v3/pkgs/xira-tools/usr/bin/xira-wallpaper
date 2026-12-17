@@ -1,0 +1,17 @@
+#!/bin/sh
+# xira-wallpaper - draw the wallpaper saved by nitrogen (Settings > Choose Wallpaper).
+# nitrogen 1.6.1 picks and saves fine but no longer draws the background here,
+# so hsetroot draws it. Runs at login (Openbox autostart) and after the chooser.
+# Usage: xira-wallpaper            draw the saved wallpaper
+#        xira-wallpaper --choose   open nitrogen, then draw what you picked
+CFG="$HOME/.config/nitrogen/bg-saved.cfg"
+[ "${1:-}" = --choose ] && nitrogen
+f=$(sed -n 's/^file=//p' "$CFG" 2>/dev/null | tail -n 1)
+m=$(sed -n 's/^mode=//p' "$CFG" 2>/dev/null | tail -n 1)
+[ -n "$f" ] && [ -f "$f" ] || exit 0
+case "$m" in
+	2) opt=-center ;;
+	3) opt=-tile ;;
+	*) opt=-fill ;;
+esac
+exec hsetroot "$opt" "$f"

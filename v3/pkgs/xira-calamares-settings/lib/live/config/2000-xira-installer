@@ -1,0 +1,49 @@
+#!/bin/sh
+# live-config component (runs only when booting the live ISO): puts
+# "Install xiralinux" at the top of the live user's Openbox menu and on ~/Desktop.
+. /lib/live/config.sh
+
+Cmdline ()
+{
+	# live-config's default username is "user"; the real one is on the kernel
+	# command line (username=xira), which every component reads itself.
+	for _PARAMETER in ${LIVE_CONFIG_CMDLINE}
+	do
+		case "${_PARAMETER}" in
+			live-config.username=*|username=*)
+				LIVE_USERNAME="${_PARAMETER#*username=}"
+				;;
+		esac
+	done
+}
+
+Init ()
+{
+	if component_was_executed "xira-installer"; then exit 0; fi
+	printf " xira-installer"
+}
+
+Config ()
+{
+	U=${LIVE_USERNAME:-xira}
+	H=$(getent passwd "$U" | cut -d: -f6)
+	if [ -z "$H" ]; then
+		# fallback: the first normal user (the live user)
+		U=$(getent passwd | awk -F: '$3 >= 1000 && $3 < 60000 {print $1; exit}')
+		H=$(getent passwd "$U" | cut -d: -f6)
+	fi
+	[ -n "$H" ] && [ -d "$H" ] || { echo " (xira-installer: no live user found)"; exit 0; }
+	MENU=$H/.config/openbox/menu.xml
+	if [ -f "$MENU" ] && ! grep -q install-xiralinux "$MENU"; then
+		sed -i '0,/<menu id="root-menu"[^>]*>/s##&\n    <item label="Install xiralinux"><action name="Execute"><execute>install-xiralinux</execute></action></item>#' "$MENU"
+	fi
+	mkdir -p "$H/Desktop"
+	cp /usr/share/applications/install-xiralinux.desktop "$H/Desktop/"
+	chmod +x "$H/Desktop/install-xiralinux.desktop"
+	chown -R "$U:" "$H/Desktop" "$MENU" 2>/dev/null || true
+	touch /var/lib/live/config/xira-installer
+}
+
+Cmdline
+Init
+Config

@@ -1,0 +1,9 @@
+#!/bin/sh
+# live-build's --firmware-chroot installs every Debian firmware package,
+# including raspi-firmware (Raspberry Pi only). On a PC its kernel hook exits
+# with "missing /boot/firmware", which breaks every kernel/initramfs update
+# on the installed system. Remove it.
+set -e
+if dpkg -s raspi-firmware >/dev/null 2>&1; then
+	apt-get purge -y raspi-firmware
+fi

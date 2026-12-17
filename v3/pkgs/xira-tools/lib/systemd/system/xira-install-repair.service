@@ -1,0 +1,12 @@
+[Unit]
+Description=xiralinux: finish an incomplete install (apt repos, dpkg, initramfs)
+ConditionKernelCommandLine=!boot=live
+After=local-fs.target
+Before=apt-daily.service apt-daily-upgrade.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/xira-install-repair
+
+[Install]
+WantedBy=multi-user.target

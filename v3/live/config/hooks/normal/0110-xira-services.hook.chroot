@@ -1,0 +1,27 @@
+#!/bin/sh
+# Services: the ones enabled on Ben's PC that are in the build.
+set -e
+for u in NetworkManager.service NetworkManager-dispatcher.service ModemManager.service \
+	wpa_supplicant.service bluetooth.service cups.service cups.socket cups.path \
+	cups-browsed.service avahi-daemon.service avahi-daemon.socket acpid.service \
+	acpid.socket acpid.path cron.service anacron.service anacron.timer atd.service \
+	lm-sensors.service udisks2.service fstrim.timer lightdm.service \
+	xira-install-repair.service; do
+	if [ -n "$(systemctl list-unit-files --no-legend "$u" 2>/dev/null)" ]; then
+		systemctl enable "$u" || echo "W: could not enable $u" >&2
+	else
+		echo "W: $u not installed" >&2
+	fi
+done
+# lightdm must own display-manager.service
+systemctl enable lightdm.service --force
+
+# SSH server: OFF by default (live password is public). Enable with:
+#   sudo systemctl enable --now ssh
+# No build-time host keys in the image; ssh makes missing keys when it starts.
+systemctl disable ssh.service ssh.socket 2>/dev/null || true
+rm -f /etc/ssh/ssh_host_*
+mkdir -p /etc/systemd/system/ssh.service.d
+# Create missing host keys BEFORE Debian's own config test (sshd -t), which
+# fails without keys. "ExecStartPre=" clears the list so the order is ours.
+printf '[Service]\nExecStartPre=\nExecStartPre=/usr/bin/ssh-keygen -A\nExecStartPre=/usr/sbin/sshd -t\n' > /etc/systemd/system/ssh.service.d/10-xiralinux-keygen.conf
