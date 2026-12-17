@@ -1,13 +1,12 @@
 Package: xira-tools
-Version: 1.1
+Version: 3.1
 Section: x11
 Priority: optional
 Architecture: all
-Depends: pkexec, procps, xdg-user-dirs
-Recommends: conky-all, tint2
+Depends: pkexec, procps, xdg-user-dirs, hsetroot, nitrogen
 Maintainer: xiralinux <root@localhost>
 Description: xiralinux helper scripts
- xira-gksudo (run a GUI program as root), xira-conky-restart,
- xira-tint2-restart, xira-firstlogin (one-time per-user setup) and
+ xira-gksudo (run a GUI program as root), xira-wallpaper, xira-tint2-restart,
+ xira-conky-restart, xira-firstlogin (one-time per-user setup) and
  xira-install-repair (boot service that finishes an incomplete install:
  apt repos, dpkg unsafe-io, empty initramfs).

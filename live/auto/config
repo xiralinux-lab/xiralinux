@@ -1,5 +1,5 @@
 #!/bin/sh
-# xiralinux live-build configuration (Debian 12 bookworm, amd64).
+# xiralinux v3 live-build configuration (v2 Openbox desktop on Debian 13 trixie, amd64).
 # Rebuild: cd <recipe>/live && sudo lb clean && lb config && sudo lb build
 # Mirrors: set XIRA_CACHE=1 to fetch through apt-cacher-ng on localhost:3142
 # (much faster repeat builds). The installed system always gets the real mirrors.
@@ -15,7 +15,7 @@ fi
 
 lb config noauto \
 	--mode debian \
-	--distribution bookworm \
+	--distribution trixie \
 	--architectures amd64 \
 	--archive-areas "main contrib non-free non-free-firmware" \
 	--parent-archive-areas "main contrib non-free non-free-firmware" \
@@ -38,7 +38,7 @@ lb config noauto \
 	--iso-volume XIRALINUX \
 	--iso-application xiralinux \
 	--iso-publisher xiralinux \
-	--image-name xiralinux \
+	--image-name xiralinux-v3 \
 	--memtest none \
 	--checksums sha256 \
 	--zsync false \

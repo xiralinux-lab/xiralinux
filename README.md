@@ -1,16 +1,16 @@
 # xiralinux
 
-**xiralinux is a lightweight Debian 12 + Openbox live ISO made by Ben Santora.**
+**xiralinux is a lightweight Debian + Openbox live ISO made by Ben Santora,** inspired by the original CrunchBang.
 It is built for speed and tested on real, older machines: give an old PC a fast, clean desktop and keep it out of the landfill.
 
-- Website: https://xiralinux.pages.dev
-- Download V2 ISO (2.85 GB): [SourceForge](https://sourceforge.net/projects/xiralinux/files/latest/download) · see [Releases](../../releases) for the checksum
+- Website: https://xiralinux.pages.dev · V3 page: https://xiralinux.pages.dev/v3
+- **V3** (Debian 13 "trixie"): this branch (`main`). ISO coming soon on [SourceForge](https://sourceforge.net/projects/xiralinux/).
+- **V2** (Debian 12 "bookworm"): recipe on the [`v2` branch](../../tree/v2). [Download V2 ISO (2.85 GB)](https://sourceforge.net/projects/xiralinux/files/latest/download) · see [Releases](../../releases) for the checksum
 
 ![xiralinux desktop](screenshots/desktop.png)
 
-Debian 12 (bookworm), Openbox, a custom green theme, the Calamares graphical installer, one hybrid ISO for UEFI and BIOS.
-Built on Debian 12, which is supported until 2028. A Debian 13 edition is planned.
-Tested on a Dell OptiPlex 3040, HP 17m, Sony Vaio PCG-3131 and Toshiba L305.
+V3 is the V2 desktop on Debian 13: Openbox, the tint2 panel, the same green xiralinux theme, Firefox ESR with uBlock Origin,
+PipeWire sound, kernel 6.12, the Calamares 3.3 graphical installer, one hybrid ISO for UEFI and BIOS.
 Live login: `xira` / `live`.
 
 This repository is the full build recipe: anyone can rebuild the ISO from it.
@@ -20,7 +20,7 @@ This repository is the full build recipe: anyone can rebuild the ISO from it.
 | Path | What |
 |---|---|
 | `live/` | live-build tree. Settings in `live/auto/config` |
-| `live/config/package-lists/` | packages to install (`xiralinux.list.chroot`), live/installer packages (`live.list.chroot`), the small GRUB pool on the ISO (`installer.list.binary`) |
+| `live/config/package-lists/` | packages to install (`xiralinux.list.chroot`), live/installer packages (`live.list.chroot`), the small GRUB pool on the ISO (`installer-*.list.binary`) |
 | `live/config/includes.chroot/` | files copied into the system: `/etc/skel` (every new user's configs) etc. Edit these files directly. |
 | `live/config/hooks/normal/` | scripts run inside the system during the build (`0100-xira-*` … `9900-xira-*`) |
 | `live/config/bootloaders/` | ISO boot menus (BIOS + UEFI) |
@@ -33,7 +33,7 @@ This repository is the full build recipe: anyone can rebuild the ISO from it.
 
 Everything needed is in this repository. Nothing else is required.
 
-**1. Build PC.** Any PC running Debian 12 (or xiralinux) with internet and about 30 GB free.
+**1. Build PC.** Any PC running Debian 13, or Debian 12 / xiralinux V2 with Debian 13's `live-build` (20250505 or newer), with internet and about 30 GB free.
 The build pulls ~1 GB of packages from Debian.
 
 **2. Install the build tools** (once):
@@ -45,7 +45,7 @@ sudo apt install live-build debootstrap squashfs-tools xorriso imagemagick fonts
 **3. Get the recipe.** Clone or download this repository anywhere in your home folder;
 the scripts find their own location.
 ```
-git clone https://github.com/xiralinux-lab/xiralinux.git
+git clone https://github.com/xiralinux-lab/xiralinux.git   # add  -b v2  for the V2 recipe
 cd xiralinux
 chmod +x preflight.sh pkgs/*.sh pkgs/*.py tools/*.sh tools/*.py live/auto/* live/config/hooks/normal/*
 ```
@@ -78,7 +78,7 @@ It must end with `P: Build completed successfully`. The log is `live/build.log`.
 
 **8. Make the checksum** for the new ISO:
 ```
-sha256sum xiralinux-amd64.hybrid.iso | tee xiralinux-amd64.hybrid.iso.sha256
+sha256sum xiralinux-v3-amd64.hybrid.iso | tee xiralinux-v3-amd64.hybrid.iso.sha256
 ```
 
 **9. Write it to a USB stick** (everything on the stick is erased). Find the stick's name:
@@ -89,7 +89,7 @@ Use the name without `-part1`, e.g. `usb-SanDisk_Cruzer_Blade_<serial>-0:0`. Thi
 stick, then reads it back and compares (prints nothing for a while at the end; wait):
 ```
 S=/dev/disk/by-id/usb-<your stick>-0:0
-sudo wipefs -a $S && sudo dd if=xiralinux-amd64.hybrid.iso of=$S bs=4M status=progress oflag=sync conv=fsync && sudo cmp -n $(stat -c %s xiralinux-amd64.hybrid.iso) xiralinux-amd64.hybrid.iso $S && echo "USB matches the ISO"
+sudo wipefs -a $S && sudo dd if=xiralinux-v3-amd64.hybrid.iso of=$S bs=4M status=progress oflag=sync conv=fsync && sudo cmp -n $(stat -c %s xiralinux-v3-amd64.hybrid.iso) xiralinux-v3-amd64.hybrid.iso $S && echo "USB matches the ISO"
 ```
 It must end with `USB matches the ISO`.
 
@@ -126,8 +126,8 @@ so it doesn't overwrite them. Then run `pkgs/build.sh` and rebuild.
 ## Add or remove packages
 
 1. Add/remove the package name in `live/config/package-lists/xiralinux.list.chroot`
-   (one per line, Debian 12 names only).
-2. Run `./preflight.sh`. It checks that every package exists in Debian 12 and that
+   (one per line, Debian 13 names only).
+2. Run `./preflight.sh`. It checks that every package exists in Debian 13 and that
    the whole list still installs together.
 3. Rebuild.
 

@@ -76,7 +76,7 @@ alt() { [ "$(readlink "$C/etc/alternatives/$1")" = "$2" ] && echo "  PASS  $1 ->
 alt x-terminal-emulator /usr/bin/gnome-terminal.wrapper
 alt x-session-manager /usr/bin/openbox-session
 alt x-window-manager /usr/bin/openbox
-alt x-www-browser /usr/bin/chromium
+alt x-www-browser /usr/bin/firefox-esr
 alt editor /usr/bin/geany
 
 echo; echo "== Branding and settings"

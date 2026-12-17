@@ -302,7 +302,7 @@
       </item>
       <item label="Choose Wallpaper">
         <action name="Execute">
-          <execute>nitrogen</execute>
+          <execute>xira-wallpaper --choose</execute>
         </action>
       </item>
     </menu>

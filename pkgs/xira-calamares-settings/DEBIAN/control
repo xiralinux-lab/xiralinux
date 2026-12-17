@@ -1,5 +1,5 @@
 Package: xira-calamares-settings
-Version: 1.1
+Version: 3.1
 Section: admin
 Priority: optional
 Architecture: all
@@ -9,4 +9,4 @@ Maintainer: xiralinux <root@localhost>
 Description: xiralinux installer settings for Calamares
  Installs xiralinux from the live ISO: copies the live system, sets up
  GRUB (UEFI or BIOS) from the ISO's package pool, removes the live and
- installer packages and leaves plain Debian 12 sources.
+ installer packages and leaves plain Debian 13 sources.

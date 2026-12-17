@@ -8,8 +8,8 @@ xira-firstlogin &
 lxpolkit &
 
 ## Background colour, wallpaper, panel
-hsetroot -solid "#2E3436" &
-nitrogen --restore &
+hsetroot -solid "#2E3436"
+xira-wallpaper &
 tint2 &
 
 ## Volume icon and power management (battery warnings)

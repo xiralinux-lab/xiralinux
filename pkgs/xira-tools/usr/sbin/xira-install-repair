@@ -2,7 +2,7 @@
 # xira-install-repair - finish an install the installer did not complete.
 # Runs at every boot of an installed system (never in the live session) and
 # only acts when something is wrong, so it costs nothing on a good install.
-#  1. no Debian repos in apt's sources  -> write the standard Debian 12 list
+#  1. no Debian repos in apt's sources  -> write the standard Debian 13 sources
 #  2. installer's live-media apt source  -> remove
 #  3. dpkg "unsafe-io" left on           -> remove (it skips disk syncs)
 #  4. empty initramfs files              -> remove and rebuild the initramfs
@@ -10,14 +10,22 @@ set -u
 log() { echo "xira-install-repair: $*"; }
 
 if ! grep -rqsE '^[[:space:]]*(deb|URIs:).*deb\.debian\.org' /etc/apt/sources.list /etc/apt/sources.list.d/; then
-	cat > /etc/apt/sources.list <<'LIST'
-# xiralinux = Debian 12 (bookworm). See https://wiki.debian.org/SourcesList
-deb http://deb.debian.org/debian bookworm main contrib non-free non-free-firmware
-deb http://deb.debian.org/debian bookworm-updates main contrib non-free non-free-firmware
-deb http://security.debian.org/debian-security bookworm-security main contrib non-free non-free-firmware
+	cat > /etc/apt/sources.list.d/debian.sources <<'LIST'
+# xiralinux = Debian 13 (trixie). See https://wiki.debian.org/SourcesList
+Types: deb
+URIs: http://deb.debian.org/debian
+Suites: trixie trixie-updates
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb
+URIs: http://security.debian.org/debian-security
+Suites: trixie-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 LIST
-	rm -f /etc/apt/sources.list.xira-install
-	log "wrote the Debian 12 repos to /etc/apt/sources.list"
+	rm -f /etc/apt/sources.list.xira-install /etc/apt/sources.list.d/debian.sources.xira-install
+	log "wrote the Debian 13 repos to /etc/apt/sources.list.d/debian.sources"
 fi
 
 if [ -e /etc/apt/sources.list.d/xiralinux-live-media.list ]; then

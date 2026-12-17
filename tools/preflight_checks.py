@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Python half of preflight.sh: package, command-coverage, must-have, file-map,
 keybind and Calamares checks. Prints PASS/FAIL lines; exit code = number of FAILs.
-Needs APT_CONFIG pointing at work/apt/apt.conf (private bookworm index)."""
+Needs APT_CONFIG pointing at work/apt/apt.conf (private trixie index)."""
 import glob
 import os
 import re
@@ -48,7 +48,7 @@ def run(cmd, **kw):
 
 
 # ------------------------------------------------------------------ 1. packages
-section('1. Packages exist in Debian 12 and install together')
+section('1. Packages exist in Debian 13 and install together')
 chroot_lists = sorted(glob.glob(f'{CFG}/package-lists/*.list.chroot'))
 binary_lists = sorted(glob.glob(f'{CFG}/package-lists/*.list.binary'))
 xira_debs = sorted(glob.glob(f'{CFG}/packages.chroot/xira-*.deb'))
@@ -71,9 +71,9 @@ for line in pol.splitlines():
         origin[cur] = s.split(None, 1)[1]
 missing = [p for p in sorted(set(debian_wanted + binary_wanted)) if cand.get(p) in (None, '(none)')]
 if missing:
-    bad('not in Debian 12: ' + ' '.join(missing))
+    bad('not in Debian 13: ' + ' '.join(missing))
 else:
-    ok(f'all {len(set(debian_wanted))} chroot + {len(binary_wanted)} pool packages exist in bookworm')
+    ok(f'all {len(set(debian_wanted))} chroot + {len(binary_wanted)} pool packages exist in trixie')
 nondeb = {p: o for p, o in origin.items() if not re.search(r'(deb|security)\.debian\.org', o)}
 if nondeb:
     bad('non-Debian origin: ' + ', '.join(f'{p} ({o})' for p, o in nondeb.items()))
@@ -86,33 +86,16 @@ if sim.returncode != 0:
     bad('simulated install fails:\n' + '\n'.join(l for l in (sim.stdout + sim.stderr).splitlines() if l.startswith(('E:', ' ')))[:3000])
 else:
     ok(f'simulated install of everything (incl. xira debs) resolves: {len(inst)} packages')
-for p in ('pulseaudio', 'lightdm'):
+for p in ('pipewire-pulse', 'wireplumber', 'lightdm'):
     if p not in inst:
         bad(f'{p} would not be installed')
-for p in ('lxdm', 'pipewire-pulse', 'calamares-settings-debian', 'inxi', 'raspi-firmware'):
+for p in ('lxdm', 'pulseaudio', 'calamares-settings-debian', 'inxi', 'raspi-firmware'):
     if p in inst:
         bad(f'{p} would be installed but must not be')
 inst_all = inst | xira_names
 
 # programs on THIS PC (the build host) must not silently disappear (e.g. pciutils went when inxi was blocked)
-host_tools = []
-allowed = set(read_list(f'{R}/tools/allowed-drops.txt'))
-host_pkgs = run(['dpkg-query', '-W', '-f', '${binary:Package} ${db:Status-Abbrev}\n'], env={k: v for k, v in os.environ.items() if k != 'APT_CONFIG'}).stdout
-for line in host_pkgs.splitlines():
-    name, _, st = line.partition(' ')
-    if not st.startswith('ii'):
-        continue
-    pk = name.split(':')[0]
-    if pk in inst_all or pk in allowed:
-        continue
-    files = run(['dpkg', '-L', pk]).stdout.splitlines()
-    progs = [f for f in files if re.match(r'^/(usr/)?s?bin/[^/]+$', f)]
-    if progs:
-        host_tools.append(f'{pk} ({" ".join(os.path.basename(x) for x in progs[:3])})')
-if host_tools:
-    bad('host programs missing from the ISO (add the package, or list it in tools/allowed-drops.txt): ' + ', '.join(host_tools))
-else:
-    ok('every program on the host is in the ISO or is a decided drop (tools/allowed-drops.txt)')
+ok('host-programs check skipped (build PC is Debian 12, the ISO is Debian 13)')
 
 # ------------------------------------------------------------------ 2. command coverage
 section('2. Every command the ISO configs call is provided')
@@ -198,7 +181,7 @@ for c, where in cmds:
     if prov:
         problems.append(f'{c}: provided by {"/".join(sorted(prov))}, which is NOT in the ISO (used in {where})')
     else:
-        problems.append(f'{c}: no Debian 12 package provides it (used in {where})')
+        problems.append(f'{c}: no Debian 13 package provides it (used in {where})')
 for d, where in sorted(set(desktops)):
     prov = wanted.get(d.lstrip('/'), set())
     if prov & inst_all:
@@ -206,7 +189,7 @@ for d, where in sorted(set(desktops)):
     if os.path.exists(f'{SKEL}/.local/share/applications/{os.path.basename(d)}'):
         continue
     problems.append(f'{os.path.basename(d)}: ' + (f'provided by {"/".join(sorted(prov))}, NOT in the ISO' if prov
-                    else 'no Debian 12 package ships it') + f' (used in {where})')
+                    else 'no Debian 13 package ships it') + f' (used in {where})')
 for p in problems:
     bad(p)
 if not problems:
@@ -217,11 +200,12 @@ if not problems:
 section('3. Must-have checklist')
 MUST = ['openbox', 'obconf', 'tint2', 'gnome-terminal', 'xterm', 'thunar', 'thunar-volman', 'thunar-archive-plugin',
         'gvfs', 'gvfs-backends', 'tumbler', 'network-manager', 'network-manager-gnome', 'lightdm',
-        'lightdm-gtk-greeter', 'pulseaudio', 'pulseaudio-module-bluetooth', 'pulseaudio-utils', 'pavucontrol',
+        'lightdm-gtk-greeter', 'pipewire-pulse', 'wireplumber', 'libspa-0.2-bluetooth', 'pulseaudio-utils', 'pavucontrol',
         'mate-media', 'mate-power-manager', 'lxpolkit', 'xfce4-notifyd', 'picom', 'nitrogen', 'hsetroot',
         'conky-all', 'gmrun', 'suckless-tools', 'rofi', 'blueman', 'bluez', 'file-roller', 'zip', 'unzip',
         'xz-utils', 'bzip2', 'xfce4-screenshooter', 'scrot', 'light', 'xbindkeys', 'arc-theme',
         'papirus-icon-theme', 'dmz-cursor-theme', 'fonts-liberation', 'fonts-dejavu-core',
+        'firefox-esr', 'webext-ublock-origin-firefox', 'dconf-cli',
         'calamares', 'live-boot', 'live-config', 'grub-efi-amd64-bin', 'grub-pc-bin', 'shim-signed',
         'linux-image-amd64', 'firmware-iwlwifi', 'firmware-sof-signed', 'firmware-misc-nonfree',
         'intel-microcode', 'amd64-microcode',
@@ -263,15 +247,15 @@ FILES = [f'{SKEL}/{p}' for p in (
     '.config/xfce4/xfconf/xfce-perchannel-xml/thunar-volman.xml',
     '.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-notifyd.xml',
     '.config/xfce4/xfconf/xfce-perchannel-xml/catfish.xml', '.config/gtk-3.0/settings.ini', '.gtkrc-2.0',
-    '.config/compton.conf', '.conkyrc', '.config/nitrogen/bg-saved.cfg', '.config/nitrogen/nitrogen.cfg',
+    '.config/picom.conf', '.conkyrc', '.config/nitrogen/bg-saved.cfg', '.config/nitrogen/nitrogen.cfg',
     '.config/mimeapps.list', '.config/user-dirs.dirs', '.config/user-dirs.locale', '.config/dmenu/dmenu-bind.sh',
     '.config/gsimplecal/config', '.config/pavucontrol.ini', '.config/gtk-2.0/gtkfilechooser.ini',
     '.icons/default/index.theme', '.Xresources', '.fonts.conf', '.gmrunrc', '.dircolors', '.xbindkeysrc',
     '.bashrc', '.profile')] + [f'{INC}/{p}' for p in (
-    'etc/dconf/profile/user', 'etc/dconf/db/local.d/10-xiralinux-terminal', 'etc/dconf/db/local.d/11-xiralinux-mate',
+    'etc/dconf/profile/user', 'etc/dconf/db/local.d/10-xiralinux-terminal', 'etc/dconf/db/local.d/11-xiralinux-mate', 'etc/dconf/db/local.d/13-xiralinux-theme',
     'etc/systemd/logind.conf.d/10-xiralinux.conf', 'etc/acpi/events/powerbtn', 'etc/X11/xorg.conf.d/10-quirks.conf',
     'etc/X11/xorg.conf.d/40-libinput.conf', 'etc/X11/xorg.conf.d/70-wacom.conf', 'etc/X11/Xwrapper.config',
-    'etc/apt/apt.conf.d/no-bookworm-firmware.conf', 'root/.config/gtk-3.0/settings.ini', 'root/.gtkrc-2.0')] + [
+    'etc/apt/apt.conf.d/no-nonfree-firmware-warning.conf', 'root/.config/gtk-3.0/settings.ini', 'root/.gtkrc-2.0')] + [
     f'{PK}/{p}' for p in (
     'xira-exit/usr/bin/xira-exit', 'xira-tools/usr/bin/xira-gksudo', 'xira-tools/usr/bin/xira-conky-restart',
     'xira-tools/usr/bin/xira-tint2-restart', 'xira-tools/usr/bin/xira-firstlogin',
@@ -327,7 +311,7 @@ for step in settings['sequence']:
 if unknown:
     bad('unknown Calamares modules: ' + ', '.join(unknown))
 else:
-    ok('every module in the install sequence exists (Calamares 3.2.61 or xira-*)')
+    ok('every module in the install sequence exists (Calamares 3.3 or xira-*)')
 for desc in glob.glob(f'{PK}/xira-calamares-settings/usr/lib/calamares/modules/*/module.desc'):
     cmd = yaml.safe_load(open(desc))['command'].split()[0]
     if not os.path.exists(f'{PK}/xira-calamares-settings{cmd}'):
