@@ -15,7 +15,7 @@ Live login: `xira` / `live`.
 
 This repository is the full build recipe: anyone can rebuild the ISO from it.
 
-**Contact:** questions, problems, or anything about xiralinux: email [tekk73@proton.me](mailto:tekk73@proton.me)
+**Contact:** questions, problems, or anything about xiralinux: [open an issue](https://github.com/xiralinux-lab/xiralinux/issues)
 
 > **Want Debian 13?** xiralinux V3 is the same Openbox + tint2 desktop on Debian 13 "trixie". Build recipe: [`v3/`](v3/). ISO coming soon on SourceForge.
 
@@ -149,4 +149,4 @@ Problems and fixes: see the help section on https://xiralinux.pages.dev.
 xiralinux is not an official Debian product. Debian is a trademark of Software in the Public Interest, Inc.
 Packages are under their own licenses.
 
-**Contact:** questions, problems, or anything about xiralinux: email [tekk73@proton.me](mailto:tekk73@proton.me)
+**Contact:** questions, problems, or anything about xiralinux: [open an issue](https://github.com/xiralinux-lab/xiralinux/issues)
