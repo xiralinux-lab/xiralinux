@@ -4,13 +4,14 @@
 It is built for speed and tested on real, older machines: give an old PC a fast, clean desktop and keep it out of the landfill.
 
 - Website: https://xiralinux.pages.dev
-- Download V2 ISO (2.85 GB): [SourceForge](https://sourceforge.net/projects/xiralinux/files/latest/download) · see [Releases](../../releases) for the checksum
+- Download V2 ISO (2.85 GB): [SourceForge](https://sourceforge.net/projects/xiralinux/files/xiralinux-v2-amd64.hybrid.iso/download) · see [Releases](../../releases) for the checksum
+- Needs about 8 GB of disk once installed; 20 GB or more recommended.
 
 ![xiralinux desktop](screenshots/desktop.png)
 
 Debian 12 (bookworm), Openbox, a custom green theme, the Calamares graphical installer, one hybrid ISO for UEFI and BIOS.
 Built on Debian 12, which is supported until 2028. A Debian 13 edition is planned.
-Tested on a Dell OptiPlex 3040, HP 17m, Sony Vaio PCG-3131 and Toshiba L305.
+Tested on a Dell OptiPlex 3040, HP 17m, Sony Vaio PCG-3131L and Toshiba L305.
 Live login: `xira` / `live`.
 
 This repository is the full build recipe: anyone can rebuild the ISO from it.
