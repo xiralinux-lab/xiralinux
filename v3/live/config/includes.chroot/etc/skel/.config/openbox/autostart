@@ -13,7 +13,7 @@ xira-wallpaper &
 tint2 &
 
 ## Volume icon and power management (battery warnings)
-mate-volume-control-status-icon &
+(sleep 8s && mate-volume-control-status-icon) &
 mate-power-manager &
 
 ## Thunar daemon (faster start, automount)

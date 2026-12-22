@@ -10,7 +10,7 @@ It is built for speed and tested on real, older machines: give an old PC a fast,
 ![xiralinux desktop](screenshots/desktop.png)
 
 Debian 12 (bookworm), Openbox, a custom green theme, the Calamares graphical installer, one hybrid ISO for UEFI and BIOS.
-Built on Debian 12, which is supported until 2028. A Debian 13 edition is planned.
+Built on Debian 12, which is supported until 2028. The Debian 13 edition is V3, below.
 Tested on a Dell OptiPlex 3040, HP 17m, Sony Vaio PCG-3131L and Toshiba L305.
 Live login: `xira` / `live`.
 
@@ -18,7 +18,7 @@ This repository is the full build recipe: anyone can rebuild the ISO from it.
 
 **Contact:** questions, problems, or anything about xiralinux: [open an issue](https://github.com/xiralinux-lab/xiralinux/issues)
 
-> **Want Debian 13?** xiralinux V3 is the same Openbox + tint2 desktop on Debian 13 "trixie". Build recipe: [`v3/`](v3/). ISO coming soon on SourceForge.
+> **Want Debian 13?** xiralinux V3 is the same Openbox + tint2 desktop on Debian 13 "trixie". Build recipe: [`v3/`](v3/). Download V3 ISO (3.09 GB): [SourceForge](https://sourceforge.net/projects/xiralinux/files/xiralinux-v3-amd64.hybrid.iso/download) · checksum and USB steps on the [V3 page](https://xiralinux.pages.dev/v3).
 
 ## Folders
 
