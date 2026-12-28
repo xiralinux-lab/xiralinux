@@ -3,8 +3,7 @@
 **xiralinux is a lightweight Debian 12 + Openbox live ISO made by Ben Santora.**
 It is built for speed and tested on real, older machines: give an old PC a fast, clean desktop and keep it out of the landfill.
 
-- Website: https://xiralinux.pages.dev
-- Download V2 ISO (2.85 GB): [SourceForge](https://sourceforge.net/projects/xiralinux/files/xiralinux-v2-amd64.hybrid.iso/download) · see [Releases](../../releases) for the checksum
+- Download V2 ISO (2.85 GB): [SourceForge](https://sourceforge.net/projects/xiralinux/files/xiralinux-v2-amd64.hybrid.iso/download) · [checksum and USB steps](#install-xiralinux)
 - Needs about 8 GB of disk once installed; 20 GB or more recommended.
 
 ![xiralinux desktop](screenshots/desktop.png)
@@ -18,7 +17,62 @@ This repository is the full build recipe: anyone can rebuild the ISO from it.
 
 **Contact:** questions, problems, or anything about xiralinux: [open an issue](https://github.com/xiralinux-lab/xiralinux/issues)
 
-> **Want Debian 13?** xiralinux V3 is the same Openbox + tint2 desktop on Debian 13 "trixie". Build recipe: [`v3/`](v3/). Download V3 ISO (3.09 GB): [SourceForge](https://sourceforge.net/projects/xiralinux/files/xiralinux-v3-amd64.hybrid.iso/download) · checksum and USB steps on the [V3 page](https://xiralinux.pages.dev/v3).
+> **Want Debian 13?** xiralinux V3 is the same Openbox + tint2 desktop on Debian 13 "trixie". Build recipe: [`v3/`](v3/). Download V3 ISO (3.09 GB): [SourceForge](https://sourceforge.net/projects/xiralinux/files/xiralinux-v3-amd64.hybrid.iso/download) · [checksum and USB steps](#install-xiralinux).
+
+## Install xiralinux
+
+**1. Download** from SourceForge:
+- [V2 ISO](https://sourceforge.net/projects/xiralinux/files/xiralinux-v2-amd64.hybrid.iso/download): Debian 12, 2.85 GB, built 2026-11-21
+- [V3 ISO](https://sourceforge.net/projects/xiralinux/files/xiralinux-v3-amd64.hybrid.iso/download): Debian 13, 3.09 GB, built 2026-12-17
+
+**2. Check the download.** Run the line for your version. The result must match the SHA-256 below it.
+
+V2:
+```
+sha256sum xiralinux-v2-amd64.hybrid.iso
+```
+`0c979f71e909b9dacf87b53215447c4be4fec9d056ace987ca916b235aac2f58`
+
+V3:
+```
+sha256sum xiralinux-v3-amd64.hybrid.iso
+```
+`757e5cfe0c27860f705a5fe0444eda96da622615afc784104a50b7f3cfbb916b`
+
+**3. Find your USB stick** by size and model. You want the whole drive (like `sdb`), not a partition (like `sdb1`):
+```
+lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINTS
+```
+
+**4. Write the ISO to the stick.** This erases everything on the drive you name, so a wrong letter can wipe your PC's own disk.
+Replace `sdX` in both lines with your stick's name, and use `v3` in the file name for V3. If the first line says "not mounted", that is fine:
+```
+sudo umount /dev/sdX?*
+sudo dd if=xiralinux-v2-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress oflag=sync conv=fsync
+```
+
+**5. Boot the stick.** The live login is `xira` / `live`. To install, right-click the desktop and choose the installer.
+Installing with **Erase disk** wipes the disk you choose. Back up first.
+
+## Help
+
+**V3: the volume icon is missing from the panel.** On a PC with a slow hard disk, the volume icon can start too early and not appear.
+Sound still works. To fix it, open a terminal, run this once, then log out and back in:
+```
+sed -i 's/^mate-volume-control-status-icon &$/(sleep 8s \&\& mate-volume-control-status-icon) \&/' ~/.config/openbox/autostart
+```
+
+**V2 and V3: the installer fails to create a partition on disk.** The live desktop can auto-mount the new partition while the installer
+is still using the disk. To fix it, open a terminal in the live session and turn off automount:
+```
+for p in automount-drives automount-media autobrowse autoopen; do
+  xfconf-query -c thunar-volman -p /$p/enabled -s false
+done
+```
+Then find the new partition with `lsblk`, unmount it (for example `sudo umount /dev/sda1`), and run the installer's Erase disk option again.
+Erase disk wipes the disk you choose, so check it is the right one.
+
+**Something else?** See the [known issues](https://github.com/xiralinux-lab/xiralinux/issues/1) or [report it](https://github.com/xiralinux-lab/xiralinux/issues/new/choose).
 
 ## Folders
 
@@ -145,7 +199,7 @@ Edit the files under `live/config/includes.chroot/etc/skel/` directly, then rebu
 
 ## Support
 
-Problems and fixes: see the help section on https://xiralinux.pages.dev.
+Problems and fixes: see [Help](#help) above.
 
 xiralinux is not an official Debian product. Debian is a trademark of Software in the Public Interest, Inc.
 Packages are under their own licenses.
