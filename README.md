@@ -1,5 +1,9 @@
 # xiralinux
 
+> **xiralinux is finished and no longer maintained (December 2026).**
+> Both ISOs work and stay available. Installed systems still get updates from Debian, for as long as Debian supports each release.
+> There will be no new versions or fixes from me. The full build recipe is here: anyone is welcome to copy it and carry it on.
+
 **xiralinux is a lightweight Debian 12 + Openbox live ISO made by Ben Santora.**
 It is built for speed and tested on real, older machines: give an old PC a fast, clean desktop and keep it out of the landfill.
 
@@ -14,8 +18,6 @@ Tested on a Dell OptiPlex 3040, HP 17m, Sony Vaio PCG-3131L and Toshiba L305.
 Live login: `xira` / `live`.
 
 This repository is the full build recipe: anyone can rebuild the ISO from it.
-
-**Contact:** questions, problems, or anything about xiralinux: [open an issue](https://github.com/xiralinux-lab/xiralinux/issues)
 
 > **Want Debian 13?** xiralinux V3 is the same Openbox + tint2 desktop on Debian 13 "trixie". Build recipe: [`v3/`](v3/). Download V3 ISO (3.09 GB): [SourceForge](https://sourceforge.net/projects/xiralinux/files/xiralinux-v3-amd64.hybrid.iso/download) · [checksum and USB steps](#install-xiralinux).
 
@@ -72,7 +74,7 @@ done
 Then find the new partition with `lsblk`, unmount it (for example `sudo umount /dev/sda1`), and run the installer's Erase disk option again.
 Erase disk wipes the disk you choose, so check it is the right one.
 
-**Something else?** See the [known issues](https://github.com/xiralinux-lab/xiralinux/issues/1) or [report it](https://github.com/xiralinux-lab/xiralinux/issues/new/choose).
+**Something else?** See the [known issues](https://github.com/xiralinux-lab/xiralinux/issues/1).
 
 ## Folders
 
@@ -203,5 +205,3 @@ Problems and fixes: see [Help](#help) above.
 
 xiralinux is not an official Debian product. Debian is a trademark of Software in the Public Interest, Inc.
 Packages are under their own licenses.
-
-**Contact:** questions, problems, or anything about xiralinux: [open an issue](https://github.com/xiralinux-lab/xiralinux/issues)

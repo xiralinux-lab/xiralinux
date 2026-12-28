@@ -1,10 +1,12 @@
 # xiralinux V3 build recipe (Debian 13)
 
+> **xiralinux is finished and no longer maintained (December 2026).**
+> Both ISOs work and stay available. Installed systems still get updates from Debian, for as long as Debian supports each release.
+> There will be no new versions or fixes from me. The full build recipe is here: anyone is welcome to copy it and carry it on.
+
 Build recipe for xiralinux V3: the V2 Openbox + tint2 desktop on Debian 13 "trixie". Download the V3 ISO (3.09 GB, built 2026-12-17): [SourceForge](https://sourceforge.net/projects/xiralinux/files/xiralinux-v3-amd64.hybrid.iso/download). The V2 recipe is the main folder of this repository.
 
 This recipe has one fix the released ISO does not: the volume icon now waits 8 seconds at login, so it no longer goes missing on slow hard disks. The [Help section](../README.md#help) has a one-line fix for installed systems.
-
-**Contact:** questions, problems, or anything about xiralinux: [open an issue](https://github.com/xiralinux-lab/xiralinux/issues)
 
 ## Folders
 
